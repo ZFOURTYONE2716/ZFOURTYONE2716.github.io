@@ -199,6 +199,67 @@
       });
   }
 
+  function highlightJson(src) {
+    return esc(src).replace(/("(?:\\.|[^"\\])*")(\s*:)?|(-?\b\d+(?:\.\d+)?\b)|(\btrue\b|\bfalse\b|\bnull\b)/g,
+      function (m, str, colon, num, lit) {
+        if (str) {
+          var cls = colon ? "tok-type" : "tok-str";
+          return span(cls, str) + (colon || "");
+        }
+        if (num) { return span("tok-num", num); }
+        if (lit) { return span("tok-kw", lit); }
+        return m;
+      });
+  }
+
+  function highlightRust(src) {
+    var out = "";
+    var i = 0;
+    var kw = /^(pub|extern|fn|let|mut|use|struct|enum|impl|if|else|return|true|false|unsafe|match|for|in|while)$/;
+    var ty = /^(i64|u64|usize|u8|bool|str|i32|u32|f64)$/;
+    while (i < src.length) {
+      var c = src[i];
+      if (c === "/" && src[i + 1] === "/") {
+        var e = src.indexOf("\n", i);
+        if (e < 0) { e = src.length; }
+        out += span("tok-com", src.slice(i, e));
+        i = e;
+        continue;
+      }
+      if (c === '"') {
+        var j = i + 1;
+        while (j < src.length) {
+          if (src[j] === "\\") { j += 2; continue; }
+          if (src[j] === '"') { j += 1; break; }
+          j += 1;
+        }
+        out += span("tok-str", src.slice(i, j));
+        i = j;
+        continue;
+      }
+      if (/[0-9]/.test(c) && !isWord(src[i - 1] || " ")) {
+        var m = i;
+        while (m < src.length && /[0-9a-fA-FxX_]/.test(src[m])) { m += 1; }
+        out += span("tok-num", src.slice(i, m));
+        i = m;
+        continue;
+      }
+      if (/[A-Za-z_]/.test(c)) {
+        var w = i;
+        while (w < src.length && isWord(src[w])) { w += 1; }
+        var word = src.slice(i, w);
+        if (kw.test(word)) { out += span("tok-kw", word); }
+        else if (ty.test(word)) { out += span("tok-type", word); }
+        else { out += word; }
+        i = w;
+        continue;
+      }
+      out += esc(c);
+      i += 1;
+    }
+    return out;
+  }
+
   function initHighlight() {
     document.querySelectorAll("pre[data-lang]").forEach(function (pre) {
       var lang = pre.getAttribute("data-lang");
@@ -208,6 +269,10 @@
         pre.innerHTML = highlightSh(pre.textContent);
       } else if (lang === "toml") {
         pre.innerHTML = highlightToml(pre.textContent);
+      } else if (lang === "json") {
+        pre.innerHTML = highlightJson(pre.textContent);
+      } else if (lang === "rust") {
+        pre.innerHTML = highlightRust(pre.textContent);
       }
     });
   }
