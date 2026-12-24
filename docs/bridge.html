@@ -61,6 +61,7 @@
           <a href="#manifest">Manifest</a>
           <a href="#rust">Rust example</a>
           <a href="#strings">Strings &amp; handles</a>
+          <a href="#stdbridge">std:bridge helpers</a>
           <a href="#commands">Commands</a>
           <a href="#checks">Checks &amp; limits</a>
         </div>
@@ -160,6 +161,28 @@ crate-type = ["cdylib"]</pre>
         <p><strong>Handles</strong> represent native objects with internal state. The manifest pairs a <code>create</code> symbol and a <code>destroy</code> symbol; the Velocodex side receives an opaque <code>Ptr</code> and must not use it after destroy.</p>
         <p><strong>Errors</strong> use status codes for fallible calls: <code>0</code> success, <code>1</code> domain error, <code>2</code> invalid argument, <code>3</code> recovered panic, and <code>70</code> fatal error. In Rust, wrap exports with <code>std::panic::catch_unwind</code> if a panic should become status <code>3</code> instead of aborting the process.</p>
 
+        <h2 id="stdbridge">std:bridge helpers</h2>
+        <p>For hand-written FFI wrappers, the bundled <code>std:bridge</code> module provides safe string helpers that copy at the boundary:</p>
+<pre data-lang="velo">import "std:bridge" as b
+
+let name = "Ada"
+let p = b.cstr_borrow(name)
+let copy = b.str_from_bytes(p, 3)
+b.free_cstr(p)
+println(copy)          // Ada</pre>
+        <table>
+          <thead><tr><th>Helper</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>b.str_from_bytes(ptr, len)</code></td><td>Copy native bytes into an owned Velocodex <code>Str</code></td></tr>
+            <tr><td><code>b.take_str(ptr, len)</code></td><td>Take a native byte view by copying it into a <code>Str</code></td></tr>
+            <tr><td><code>b.str_borrow(s)</code></td><td>Return <code>(Ptr, Int)</code> borrowed for one call</td></tr>
+            <tr><td><code>b.cstr_borrow(s)</code></td><td>Allocate a temporary NUL-terminated copy</td></tr>
+            <tr><td><code>b.free_cstr(ptr)</code></td><td>Free a <code>cstr_borrow</code> buffer</td></tr>
+            <tr><td><code>b.with_str(s, callback)</code></td><td>Run <code>callback(ptr, len)</code> with a borrowed view</td></tr>
+            <tr><td><code>b.with_cstr(s, callback)</code></td><td>Run <code>callback(ptr)</code> with a temporary C string, then free it</td></tr>
+          </tbody>
+        </table>
+        <p>Borrowed pointers are valid only for the call. <code>str_from_bytes</code>, <code>take_str</code>, and the <code>with_*</code> helpers copy at the boundary; native code must never retain a Velocodex string pointer after the call returns.</p>
         <h2 id="commands">Bridge commands</h2>
         <table>
           <thead><tr><th>Command</th><th>What it does</th></tr></thead>
