@@ -425,3 +425,13 @@ pre code { background: none; box-shadow: none; padding: 0; }
 .install-card .code-body pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: 0.84rem; letter-spacing: 0; }
 .cta .install-card + .install-card { margin-top: 14px; }
 .cta p.fine { color: var(--text-soft); margin-top: 16px; }
+/* Syntax colors for documentation code blocks */
+.prose pre .tok-kw { color: var(--accent); font-weight: 650; }
+.prose pre .tok-fn { color: var(--accent-2); }
+.prose pre .tok-type { color: var(--accent-2); font-weight: 600; }
+.prose pre .tok-str { color: #b45309; }
+[data-theme="dark"] .prose pre .tok-str { color: #fbbf24; }
+.prose pre .tok-com { color: var(--muted); font-style: italic; }
+.prose pre .tok-num { color: #7c3aed; }
+[data-theme="dark"] .prose pre .tok-num { color: #c4b5fd; }
+.code-body .tok-type { color: var(--accent-2); font-weight: 600; }

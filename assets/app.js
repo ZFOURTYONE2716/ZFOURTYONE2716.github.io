@@ -158,7 +158,15 @@
         var w = i;
         while (w < src.length && isWord(src[w])) { w += 1; }
         var word = src.slice(i, w);
-        out += KEYWORDS.test(word) ? span("tok-kw", word) : word;
+        if (KEYWORDS.test(word)) {
+          out += span("tok-kw", word);
+        } else if (/^(Int|Float|Bool|Str|Unit|Ptr|Layout|Array|Json)$/.test(word)) {
+          out += span("tok-type", word);
+        } else if (/^(println|print|len|push|pop|make_array|str|int|float|bool|assert)$/.test(word)) {
+          out += span("tok-fn", word);
+        } else {
+          out += word;
+        }
         i = w;
         continue;
       }
