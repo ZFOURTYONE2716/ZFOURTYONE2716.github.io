@@ -418,3 +418,10 @@ pre code { background: none; box-shadow: none; padding: 0; }
 .install-card .code-body pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
 .install-note { margin: 18px auto 4px; max-width: 720px; color: var(--text-soft); font-size: 0.86rem; text-align: left; }
 .install-note-block { max-width: 720px; margin: 0 auto; padding: 10px 14px; border-radius: 12px; background: var(--surface); box-shadow: var(--nm-inset-sm); color: var(--text-soft); font-family: var(--mono); font-size: 0.78rem; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Install cards: both commands share one consistent terminal style */
+.cta .install-card { max-width: 720px; margin: 16px auto 0; text-align: left; }
+.install-card .code-head, .install-card .code-body, .install-card pre { text-align: left; }
+.install-card .code-body { overflow: hidden; }
+.install-card .code-body pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: 0.84rem; letter-spacing: 0; }
+.cta .install-card + .install-card { margin-top: 14px; }
+.cta p.fine { color: var(--text-soft); margin-top: 16px; }

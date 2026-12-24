@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Velocodex - Velocity Coding Experience</title>
   <meta name="description" content="Velocodex is a native systems language that feels like a script: fast to write, fast to compile, fast to run. Native executables for Windows and Linux.">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/app.js" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=3?v=3">
+  <script src="assets/app.js?v=3?v=3" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -352,18 +352,23 @@ println(json.stringify(json.parse("{\"count\": 2}")))
           <div class="code-card install-card">
             <div class="code-head">
               <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="code-name">install velocodex</span>
+              <span class="code-name">Linux x64 / ARM64 — curl</span>
               <button class="code-copy" data-copy type="button">Copy</button>
             </div>
             <div class="code-body">
 <pre data-lang="sh">curl -fsSL https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.sh | sh</pre>
             </div>
           </div>
-          <p class="install-note">Windows PowerShell</p>
-          <div class="install-note-block">
-<span class="install-note-label">irm https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.ps1 | iex</span>
-          </div>
-          <p class="fine">Release builds: Windows x64, Linux x64, Linux ARM64.</p>
+          <div class="code-card install-card">
+            <div class="code-head">
+              <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="code-name">Windows x64 — PowerShell</span>
+              <button class="code-copy" data-copy type="button">Copy</button>
+            </div>
+            <div class="code-body">
+<pre data-lang="powershell">irm https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.ps1 | iex</pre>
+            </div>
+          </div>          <p class="fine">Release builds: Windows x64, Linux x64, Linux ARM64.</p>
         </div>
       </div>
     </section>
