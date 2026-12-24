@@ -1,0 +1,190 @@
+// Velocodex site - small progressive enhancements, no dependencies.
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  // ---- theme: system default, explicit choice persisted ----
+  var stored = null;
+  try { stored = localStorage.getItem("velo-theme"); } catch (e) { /* private mode */ }
+  // ?theme=light|dark forces a theme without persisting it (docs screenshots,
+  // embedded previews).
+  var forced = null;
+  try { forced = new URLSearchParams(location.search).get("theme"); } catch (e) { forced = null; }
+  var theme = forced === "light" || forced === "dark" ? forced
+    : stored || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+
+  function setTheme(next) {
+    document.documentElement.setAttribute("data-theme", next);
+    if (forced !== "light" && forced !== "dark") {
+      try { localStorage.setItem("velo-theme", next); } catch (e) { /* ignore */ }
+    }
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    });
+  }
+
+  // ---- mobile navigation ----
+  function initNav() {
+    var links = document.querySelector(".nav-links");
+    var menu = document.querySelector(".menu-btn");
+    if (menu && links) {
+      menu.addEventListener("click", function () {
+        var open = links.classList.toggle("open");
+        menu.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      links.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") { links.classList.remove("open"); }
+      });
+    }
+    // Mark the current page in the header and the docs sidebar. Links with an
+    // anchor are section shortcuts, not the current page.
+    var here = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav-links a, .docs-side a").forEach(function (a) {
+      var raw = a.getAttribute("href") || "";
+      if (raw.indexOf("#") >= 0) { return; }
+      var href = raw.split("/").pop();
+      if (href === here) { a.classList.add("active"); }
+    });
+  }
+
+  // ---- copy buttons on code cards and package commands ----
+  function initCopy() {
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var scope = btn.closest(".code-card, .pkg-cmd");
+        var code = scope ? scope.querySelector("pre, code") : null;
+        if (!code) { return; }
+        var text = code.innerText;
+        var done = function () {
+          if (btn.classList.contains("pkg-copy")) {
+            btn.classList.add("copied");
+            btn.setAttribute("data-tip", "Copied!");
+            setTimeout(function () {
+              btn.classList.remove("copied");
+              btn.setAttribute("data-tip", "Copy command");
+            }, 1400);
+            return;
+          }
+          var old = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = old; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (e) { /* ignore */ }
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  }
+
+  // ---- reveal on scroll ----
+  function initReveal() {
+    var els = document.querySelectorAll(".reveal");
+    if (!els.length) { return; }
+    var showAll = function () { els.forEach(function (el) { el.classList.add("in"); }); };
+    if (!("IntersectionObserver" in window)) { showAll(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+    // Never leave content hidden, even if the observer does not fire.
+    setTimeout(function () { showAll(); io.disconnect(); }, 2500);
+  }
+
+  // ---- tiny Velocodex highlighter for <pre data-lang="velo"> ----
+  var KEYWORDS = /^(dfn|let|var|const|struct|enum|match|case|if|else|elif|while|for|in|return|break|continue|import|as|region|cleanup|discard|extern|pub|true|false|not|and|or)$/;
+
+  function esc(c) {
+    if (c === "&") { return "&amp;"; }
+    if (c === "<") { return "&lt;"; }
+    if (c === ">") { return "&gt;"; }
+    return c;
+  }
+
+  function span(cls, text) {
+    return '<span class="' + cls + '">' + text.replace(/[&<>]/g, esc) + "</span>";
+  }
+
+  function isWord(c) { return /[A-Za-z0-9_]/.test(c); }
+
+  function highlightVelo(src) {
+    var out = "";
+    var i = 0;
+    while (i < src.length) {
+      var c = src[i];
+      if (c === "/" && src[i + 1] === "/") {
+        var e = src.indexOf("\n", i);
+        if (e < 0) { e = src.length; }
+        out += span("tok-com", src.slice(i, e));
+        i = e;
+        continue;
+      }
+      if (c === '"') {
+        var j = i + 1;
+        while (j < src.length) {
+          if (src[j] === "\\") { j += 2; continue; }
+          if (src[j] === '"') { j += 1; break; }
+          j += 1;
+        }
+        out += span("tok-str", src.slice(i, j));
+        i = j;
+        continue;
+      }
+      if (c === "@" && /[A-Za-z_]/.test(src[i + 1] || "")) {
+        var k = i + 2;
+        while (k < src.length && isWord(src[k])) { k += 1; }
+        out += span("tok-fn", src.slice(i, k));
+        i = k;
+        continue;
+      }
+      if (/[0-9]/.test(c) && !isWord(src[i - 1] || " ")) {
+        var m = i;
+        while (m < src.length && /[0-9a-fA-FxXbBoO_.]/.test(src[m])) { m += 1; }
+        out += span("tok-num", src.slice(i, m));
+        i = m;
+        continue;
+      }
+      if (/[A-Za-z_]/.test(c)) {
+        var w = i;
+        while (w < src.length && isWord(src[w])) { w += 1; }
+        var word = src.slice(i, w);
+        out += KEYWORDS.test(word) ? span("tok-kw", word) : word;
+        i = w;
+        continue;
+      }
+      out += esc(c);
+      i += 1;
+    }
+    return out;
+  }
+
+  function initHighlight() {
+    document.querySelectorAll('pre[data-lang="velo"]').forEach(function (pre) {
+      pre.innerHTML = highlightVelo(pre.textContent);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initHighlight();
+    initNav();
+    initCopy();
+    initReveal();
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        setTheme(next);
+      });
+    });
+    setTheme(document.documentElement.getAttribute("data-theme") || "light");
+  });
+})();

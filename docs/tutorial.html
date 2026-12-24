@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial - Velocodex</title>
+  <meta name="description" content="Learn Velocodex from a hello world to structs, closures, packages, safe tasks, and cross-platform builds.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-row">
+        <a class="brand" href="../index.html" aria-label="Velocodex home">
+          <span class="brand-mark">V</span>
+          <span>Velocodex<small>Velocity Coding Experience</small></span>
+        </a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="../index.html#features">Features</a>
+          <a href="tutorial.html">Docs</a>
+          <a href="../packages.html">Packages</a>
+          <a href="../index.html#download">Download</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button class="theme-toggle menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs-shell">
+    <aside class="docs-side" aria-label="Documentation">
+      <div class="side-title">Documentation</div>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="language.html">Language guide</a>
+      <a href="syntax.html">Syntax reference</a>
+      <a href="format.html">Format &amp; style</a>
+      <a href="../packages.html">Packages</a>
+      <div class="side-sep"></div>
+      <a class="minor" href="../index.html">Home</a>
+      <a class="minor" href="../index.html#download">Download</a>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-hero">
+        <span class="eyebrow">Tutorial</span>
+        <h1>Learn Velocodex in an afternoon.</h1>
+        <p>This walkthrough takes you from a bare compiler to a real project: language basics, functions and closures, packages, memory, safe tasks, and cross-platform builds.</p>
+        <div class="docs-toc">
+          <a href="#install">Install</a>
+          <a href="#hello">Hello, world</a>
+          <a href="#project">A project</a>
+          <a href="#values">Values &amp; types</a>
+          <a href="#control">Control flow</a>
+          <a href="#functions">Functions &amp; closures</a>
+          <a href="#collections">Collections</a>
+          <a href="#structs">Structs &amp; enums</a>
+          <a href="#strings">Strings &amp; files</a>
+          <a href="#modules">Modules &amp; packages</a>
+          <a href="#memory">Memory, briefly</a>
+          <a href="#tasks">Tasks</a>
+          <a href="#build">Build &amp; inspect</a>
+        </div>
+      </div>
+
+      <article class="prose">
+        <h2 id="install">Install</h2>
+        <p>Velocodex ships as a single executable. Download the build for your platform from the release repository, put it on your <code>PATH</code>, and check it:</p>
+<pre data-lang="sh">$ velocodex --version
+velocodex 0.1.0</pre>
+        <p>Release builds cover Windows x64, Linux x64, and Linux ARM64. There is nothing else to install: no runtime, no linker, no external package manager. The standard library comes with the compiler.</p>
+
+        <h2 id="hello">Hello, world</h2>
+<pre data-lang="velo">println("hello, velocity")</pre>
+        <p>Run it directly - the compiler builds an executable, runs it, and cleans up:</p>
+<pre data-lang="sh">$ velocodex run hello.velo
+hello, velocity</pre>
+        <p>Or keep the standalone binary:</p>
+<pre data-lang="sh">$ velocodex build hello.velo -o hello.exe
+$ ./hello.exe
+hello, velocity</pre>
+
+        <h2 id="project">A project</h2>
+<pre data-lang="sh">$ velocodex new app
+$ cd app
+$ velocodex run</pre>
+        <p>A new project is small on purpose:</p>
+<pre>app/
+  velo.toml       # package name, entry point, dependencies
+  velo.lock       # pinned dependency versions
+  src/main.velo   # your code</pre>
+        <p>Add dependencies with <code>velocodex add</code>, install the declared set with <code>velocodex install</code>, and update the lockfile with <code>velocodex lock</code>.</p>
+
+        <h2 id="values">Values and types</h2>
+<pre data-lang="velo">let answer = 42          // immutable
+var counter = 0          // mutable
+let name: Str = "Ada"    // explicit type
+let pi = 3.14            // Float
+let ready = true         // Bool
+
+counter = counter + 1
+println(f"{name} says {answer}")</pre>
+        <p>The core types are <code>Int</code>, <code>Float</code>, <code>Bool</code>, <code>Str</code>, <code>Unit</code>, and <code>Ptr</code>, plus arrays <code>[T]</code>, tuples <code>(A, B)</code>, structs, and enums. There are no braces and no semicolons: blocks are indentation and statements end at a newline.</p>
+
+        <h2 id="control">Control flow</h2>
+<pre data-lang="velo">var n = 7
+if n &gt; 0:
+    n = n - 1
+
+for x in [1, 2, 3]:
+    println(str(x))
+
+for i in 0..&lt;3:
+    println(str(i))
+
+match n:
+    case 0:
+        println("zero")
+    case 1..9:
+        println("small")
+    case _:
+        println("big")</pre>
+        <p><code>a..b</code> includes <code>b</code>; <code>a..&lt;b</code> excludes it. <code>break</code> and <code>continue</code> work in every loop.</p>
+
+        <h2 id="functions">Functions and closures</h2>
+<pre data-lang="velo">dfn add(a: Int, b: Int) -> Int:
+    return a + b
+
+dfn double(x: Int) -> Int = x * 2
+
+dfn apply(f: dfn(Int) -> Int, x: Int) -> Int:
+    return f(x)
+
+let timesTen = dfn(x: Int) -> Int = x * 10
+println(str(apply(timesTen, 4)))   // 40
+println(str(apply(double, 21)))    // 42</pre>
+        <p>Functions are values. Lambdas can capture values from their surrounding scope, and top-level functions can be passed directly. <code>Unit</code> means "returns nothing" and can be omitted. Top-level statements run like a script - there is no required <code>main</code>.</p>
+
+        <h2 id="collections">Collections</h2>
+<pre data-lang="velo">var xs: [Int] = make_array(0, 0)
+push(xs, 10)
+push(xs, 20)
+println(str(len(xs)))     // 2
+println(str(xs[0] + xs[1])) // 30
+println(str(pop(xs)))     // 20
+
+let pair = (1, "one")
+println(str(pair.0) + " " + pair.1)
+let (n, word) = pair
+println(word + str(n))</pre>
+        <p>Arrays cover the common sequence work. Tuples bundle fixed values with tuple indexes and destructuring.</p>
+
+        <h2 id="structs">Structs and enums</h2>
+<pre data-lang="velo">struct Point:
+    x: Int
+    y: Int
+
+enum Shape:
+    Circle(Int)
+    Square(Int)
+
+dfn area(s: Shape) -> Int:
+    match s:
+        case Shape.Circle(r):
+            return 3 * r * r
+        case Shape.Square(w):
+            return w * w
+
+let p = Point(3, 4)
+println(str(p.x))
+let s = Shape.Circle(5)
+println(str(area(s)))</pre>
+        <p>An enum variant may carry one payload. Matching binds it to a name, and <code>case _</code> covers everything else.</p>
+
+        <h2 id="strings">Strings and files</h2>
+<pre data-lang="velo">let plain = "line one\nline two"
+let block = """
+multi-line text
+"""
+let who = "world"
+println(f"hello {who} - {1 + 1}")
+
+write_file("notes.txt", "hello from Velocodex")
+let back = read_file("notes.txt")
+println(back)
+println(str(file_exists("notes.txt")))</pre>
+        <p>Strings are UTF-8. Use <code>std:str</code> for splitting, trimming, joining, and more:</p>
+<pre data-lang="velo">import "std:str" as text
+
+let parts = text.split("a,b,c", ",")
+println(text.join(parts, " | "))</pre>
+
+        <h2 id="modules">Modules and packages</h2>
+        <p>Every <code>.velo</code> file is a module. Import another file by path, a bundled module with <code>std:</code>, or an installed package with <code>pkg:</code>:</p>
+<pre data-lang="velo">// src/util.velo
+dfn twice(n: Int) -> Int:
+    return n * 2
+
+// src/main.velo
+import "util.velo"
+import "std:math" as m
+import "pkg:http" as h
+import "pkg:http/server" as srv
+
+println(str(twice(21)))
+println(str(m.sqrt(9.0)))
+</pre>
+        <p>Add packages from the official registry, GitHub, or a local folder. The package manager shows clear progress while downloading and validates local packages on install:</p>
+<pre data-lang="sh">$ velocodex add http
+$ velocodex add local:../shared shared
+$ velocodex install
+$ velocodex add github:owner/repo</pre>
+        <p>With an alias, package APIs stay short and readable: <code>h.get</code>, <code>h.response</code>, <code>srv.new</code>, <code>srv.text</code>, and <code>ws.accept</code>. Declarations are public by default; a leading underscore marks them private to the module, and <code>pub</code> makes an explicit export.</p>
+
+        <h2 id="memory">Memory, briefly</h2>
+        <p>You do not manage memory in ordinary code. Velocodex handles allocation and reclamation automatically, safely and predictably. When a block genuinely needs raw access, mark that block:</p>
+<pre data-lang="velo">dfn poke(v: Int) -> Int:
+    var out = 0
+    [unlock-memory-partial]:
+        var p = @alloc(8)
+        @store_u64(p, v)
+        out = @load_u64(p)
+        cleanup @free(p)
+    return out</pre>
+        <p>Manual access is opt-in and scoped; the rest of the program keeps automatic memory management.</p>
+
+        <h2 id="tasks">Tasks</h2>
+        <p>Cooperative tasks run on one worker and yield while sleeping or waiting. The safe <code>spawn(fn, arg)</code> API keeps the call site clean:</p>
+<pre data-lang="velo">import "std:task" as tk
+
+struct Job:
+    value: Int
+    result: Ptr
+
+dfn worker(arg: Ptr) -> Unit:
+    var value = 0
+    var result = @alloc(8)
+    [unlock-memory-partial]:
+        value = @load_u64(arg)
+        result = @pfrombits(@load_u64(@pfrombits(@pbits(arg) + 8)))
+        @store_u64(result, value + 1)
+    return
+
+let result = @alloc(8)
+let job = Job(41, result)
+let task = tk.spawn(worker, job)
+tk.task_join(task)
+println(str(@load_u64(result)))</pre>
+        <p><code>spawn(fn, arg)</code> accepts a top-level <code>dfn(Ptr) -> Unit</code> and a flat struct or scalar value. The standard library also includes channels (<code>std:chan</code>) and OS threads with synchronization (<code>std:thread</code>, <code>std:sync</code>).</p>
+
+        <h2 id="build">Build and inspect</h2>
+<pre data-lang="sh">$ velocodex check src/main.velo      # check types and errors
+$ velocodex run src/main.velo        # build and run
+$ velocodex build src/main.velo -o app.exe
+$ velocodex fmt -w src/main.velo     # format in place
+$ velocodex doc src/main.velo -o API.md
+$ velocodex lsp                      # language server for editors</pre>
+        <p>Cross-build for another platform with one target flag:</p>
+<pre data-lang="sh">$ velocodex build src/main.velo -t linux_x64 -o app
+$ velocodex build src/main.velo -t linux_arm64 -o app-arm64
+$ velocodex build src/main.velo -t windows_x64 -o app.exe
+$ velocodex build src/main.velo -t wasm32 -o app.wasm</pre>
+        <p>Next, the language guide goes deeper on types, closures, memory, packages, and concurrency.</p>
+
+        <div class="pager">
+          <a href="../index.html"><span>Previous</span>&larr; Home</a>
+          <a class="next" href="language.html"><span>Next</span>Language guide &rarr;</a>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <span>&copy; 2026 Velocodex &middot; Velocity Coding Experience</span>
+        <span class="footer-links">
+          <a href="tutorial.html">Docs</a>
+          <a href="../packages.html">Packages</a>
+          <a href="format.html">Style guide</a>
+          <a href="../index.html#download">Download</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
