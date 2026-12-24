@@ -176,9 +176,39 @@
     return out;
   }
 
+  function highlightSh(src) {
+    return esc(src).replace(/("(?:\\.|[^"\\])*")|(#[^\n]*)|(\bvelocodex\b)|(--?[A-Za-z0-9][A-Za-z0-9_-]*)/g,
+      function (m, str, com, cmd, flag) {
+        if (str) { return span("tok-str", str); }
+        if (com) { return span("tok-com", com); }
+        if (cmd) { return span("tok-kw", cmd); }
+        if (flag) { return span("tok-type", flag); }
+        return m;
+      });
+  }
+
+  function highlightToml(src) {
+    return esc(src).replace(/("(?:\\.|[^"\\])*")|(#[^\n]*)|(^\[[^\]\n]+\])|(\b[A-Za-z_][A-Za-z0-9_-]*(?=\s*=))|(\b\d+(?:\.\d+)?\b)/gm,
+      function (m, str, com, section, key, num) {
+        if (str) { return span("tok-str", str); }
+        if (com) { return span("tok-com", com); }
+        if (section) { return span("tok-kw", section); }
+        if (key) { return span("tok-type", key); }
+        if (num) { return span("tok-num", num); }
+        return m;
+      });
+  }
+
   function initHighlight() {
-    document.querySelectorAll('pre[data-lang="velo"]').forEach(function (pre) {
-      pre.innerHTML = highlightVelo(pre.textContent);
+    document.querySelectorAll("pre[data-lang]").forEach(function (pre) {
+      var lang = pre.getAttribute("data-lang");
+      if (lang === "velo") {
+        pre.innerHTML = highlightVelo(pre.textContent);
+      } else if (lang === "sh" || lang === "shell" || lang === "bash") {
+        pre.innerHTML = highlightSh(pre.textContent);
+      } else if (lang === "toml") {
+        pre.innerHTML = highlightToml(pre.textContent);
+      }
     });
   }
 
