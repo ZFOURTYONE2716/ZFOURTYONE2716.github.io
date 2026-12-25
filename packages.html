@@ -55,11 +55,11 @@
           <h2>Ready for real projects.</h2>
           <p>Clean short APIs, pure Velocodex, and no foreign dependency stack.</p>
         </div>
-        <div class="pkg-grid">
+                <div class="pkg-grid">
           <article class="pkg reveal">
             <div class="pkg-top"><span class="pkg-icon">&#9670;</span><h3>http</h3></div>
-            <p>HTTP/1.1 client and server, HTTPS, WebSocket server, DNS resolution, gzip bodies, forms, cookies, and static files. Import it as an alias and use short names like <code>h.get</code>, <code>srv.text</code>, and <code>ws.accept</code>.</p>
-            <div class="pkg-meta">import "pkg:http" as h</div>
+            <p>HTTP/1.1 client and server, HTTPS, WebSocket server, DNS resolution, gzip bodies, forms, cookies, and static files.</p>
+            <div class="pkg-meta">import "pkg:http"</div>
             <div class="pkg-cmd">
               <code>velocodex add http</code>
               <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add http">
@@ -70,7 +70,7 @@
           </article>
           <article class="pkg reveal">
             <div class="pkg-top"><span class="pkg-icon">&#9678;</span><h3>web</h3></div>
-            <p>Routing with parameters, handler context, middleware, HTML templates, JSON and form helpers, signed cookies, static files, and a concurrent server.</p>
+            <p>Routing with parameters, handler context, middleware, HTML templates, JSON/form helpers, signed cookies, static files, and a concurrent server.</p>
             <div class="pkg-meta">import "pkg:web"</div>
             <div class="pkg-cmd">
               <code>velocodex add web</code>
@@ -93,8 +93,20 @@
             </div>
           </article>
           <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9919;</span><h3>auth</h3></div>
+            <p>Authentication helpers: JWT HS256, HMAC-SHA256, and base64url.</p>
+            <div class="pkg-meta">import "pkg:auth"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add auth</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add auth">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
             <div class="pkg-top"><span class="pkg-icon">&#9635;</span><h3>gui</h3></div>
-            <p>A native Win32 UI toolkit: windows, widgets, themes, double-buffered painting, hit testing, and event dispatch.</p>
+            <p>Native Win32 UI toolkit: windows, widgets, layout, themes, double-buffered painting, hit testing, and event dispatch.</p>
             <div class="pkg-meta">import "pkg:gui"</div>
             <div class="pkg-cmd">
               <code>velocodex add gui</code>
@@ -105,8 +117,32 @@
             </div>
           </article>
           <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9636;</span><h3>terminal</h3></div>
+            <p>Rich-style terminal output: markup, wrapping, tables, panels, markdown, syntax highlighting, progress bars, and spinners.</p>
+            <div class="pkg-meta">import "pkg:terminal"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add terminal</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add terminal">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9638;</span><h3>tui</h3></div>
+            <p>Full-screen terminal UI toolkit built on pkg:terminal.</p>
+            <div class="pkg-meta">import "pkg:tui"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add tui</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add tui">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
             <div class="pkg-top"><span class="pkg-icon">{ }</span><h3>compress</h3></div>
-            <p>DEFLATE, gzip, and zlib: encode and decode in pure Velocodex, with no external dependency.</p>
+            <p>DEFLATE, gzip, and zlib encode/decode in pure Velocodex with no external dependency.</p>
             <div class="pkg-meta">import "pkg:compress"</div>
             <div class="pkg-cmd">
               <code>velocodex add compress</code>
@@ -118,7 +154,7 @@
           </article>
           <article class="pkg reveal">
             <div class="pkg-top"><span class="pkg-icon">&#9776;</span><h3>archive</h3></div>
-            <p>ZIP and TAR archives: stored and deflated entries, CRC-32 checks, pax and GNU long names, and tar.gz support.</p>
+            <p>ZIP and TAR archive reading/writing: stored and deflated entries, CRC-32 checks, pax/GNU long names, and tar.gz support.</p>
             <div class="pkg-meta">import "pkg:archive"</div>
             <div class="pkg-cmd">
               <code>velocodex add archive</code>
@@ -142,11 +178,143 @@
           </article>
           <article class="pkg reveal">
             <div class="pkg-top"><span class="pkg-icon">.*</span><h3>regex-adv</h3></div>
-            <p>A backtracking engine with capture groups, lazy quantifiers, lookaround, named groups, and backreferences.</p>
+            <p>Backtracking regular expressions with capture groups, lazy quantifiers, lookaround, named groups, and backreferences.</p>
             <div class="pkg-meta">import "pkg:regex-adv"</div>
             <div class="pkg-cmd">
               <code>velocodex add regex-adv</code>
               <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add regex-adv">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#182;</span><h3>markdown</h3></div>
+            <p>Pure Velo Markdown parser and HTML renderer: headings, lists, tables, code blocks, and inline formatting.</p>
+            <div class="pkg-meta">import "pkg:markdown"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add markdown</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add markdown">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#8801;</span><h3>csv</h3></div>
+            <p>CSV parser and writer, RFC 4180-friendly, in pure Velo.</p>
+            <div class="pkg-meta">import "pkg:csv"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add csv</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add csv">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9881;</span><h3>config</h3></div>
+            <p>Configuration loader for .env and simple TOML files with typed getters.</p>
+            <div class="pkg-meta">import "pkg:config"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add config</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add config">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9672;</span><h3>kv</h3></div>
+            <p>Embedded log-append key-value store (Bitcask-like), pure Velo plus kernel32 FFI.</p>
+            <div class="pkg-meta">import "pkg:kv"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add kv</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add kv">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9776;</span><h3>log</h3></div>
+            <p>Structured logging with levels, JSON, colors, and rotating files.</p>
+            <div class="pkg-meta">import "pkg:log"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add log</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add log">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9636;</span><h3>simd</h3></div>
+            <p>SIMD-style vector helpers for Float and Int arrays.</p>
+            <div class="pkg-meta">import "pkg:simd"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add simd</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add simd">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9708;</span><h3>sqlite</h3></div>
+            <p>SQLite bridge for Velocodex using sqlite3.dll on Windows x64.</p>
+            <div class="pkg-meta">import "pkg:sqlite"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add sqlite</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add sqlite">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9723;</span><h3>svg</h3></div>
+            <p>Pure Velo SVG composer and parser: elements, attributes, and text extraction.</p>
+            <div class="pkg-meta">import "pkg:svg"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add svg</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add svg">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">#</span><h3>id</h3></div>
+            <p>UUID v4/v7, ULID, random IDs, and short IDs.</p>
+            <div class="pkg-meta">import "pkg:id"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add id</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add id">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#8635;</span><h3>watcher</h3></div>
+            <p>File watcher and hot-reload notifications via kernel32 FFI.</p>
+            <div class="pkg-meta">import "pkg:watcher"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add watcher</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add watcher">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+          </article>
+          <article class="pkg reveal">
+            <div class="pkg-top"><span class="pkg-icon">&#9673;</span><h3>velocodex-mcp</h3></div>
+            <p>Model Context Protocol (MCP) server package for Velocodex tooling.</p>
+            <div class="pkg-meta">import "pkg:velocodex-mcp"</div>
+            <div class="pkg-cmd">
+              <code>velocodex add velocodex-mcp</code>
+              <button class="code-copy pkg-copy" data-copy data-tip="Copy command" type="button" aria-label="Copy velocodex add velocodex-mcp">
                 <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
               </button>
