@@ -277,8 +277,54 @@
     });
   }
 
+    function initInstallUi() {
+    var ipop = document.getElementById("install-pop");
+    var ibtn = document.getElementById("install-btn");
+    var dmenu = document.getElementById("download-menu");
+    var dbtn = document.getElementById("download-btn");
+    if (ibtn && ipop) {
+      ibtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = ipop.hidden;
+        ipop.hidden = !open;
+        ibtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (dmenu) { dmenu.hidden = true; if (dbtn) dbtn.setAttribute("aria-expanded", "false"); }
+      });
+    }
+    if (dbtn && dmenu) {
+      dbtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = dmenu.hidden;
+        dmenu.hidden = !open;
+        dbtn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (ipop) { ipop.hidden = true; if (ibtn) ibtn.setAttribute("aria-expanded", "false"); }
+      });
+    }
+    document.addEventListener("click", function () {
+      if (ipop) ipop.hidden = true;
+      if (dmenu) dmenu.hidden = true;
+      if (ibtn) ibtn.setAttribute("aria-expanded", "false");
+      if (dbtn) dbtn.setAttribute("aria-expanded", "false");
+    });
+    document.querySelectorAll(".cmd-copy").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var text = btn.getAttribute("data-copy-text") || "";
+        var done = function () { var old = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = old; }, 1400); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); done(); } catch (err) {}
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initHighlight();
+    initInstallUi();
     initNav();
     initCopy();
     initReveal();

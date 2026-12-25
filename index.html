@@ -348,20 +348,43 @@ println(json.stringify(json.parse("{\"count\": 2}")))
           <span class="eyebrow" style="justify-content:center">Ready when you are</span>
           <h2>Feel the velocity.</h2>
           <p>Download the compiler, write a few lines, and watch a native executable come out the other side. The release repository also ships examples and the package list.</p>
-          <div class="hero-cta" style="justify-content:center">
-            <a class="btn primary" href="docs/tutorial.html">Start the tutorial</a>
-            <a class="btn" href="packages.html">See the packages</a>
+          <div class="install-shell">
+            <div class="install-pop" id="install-pop" hidden>
+              <div class="cmd-row">
+                <span class="cmd-os">curl</span>
+                <code>curl -fsSL https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.sh | sh</code>
+                <button class="cmd-copy" data-copy-text="curl -fsSL https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.sh | sh" type="button">Copy</button>
+              </div>
+              <div class="cmd-row">
+                <span class="cmd-os">irm</span>
+                <code>irm https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.ps1 | iex</code>
+                <button class="cmd-copy" data-copy-text="irm https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.ps1 | iex" type="button">Copy</button>
+              </div>
+              <div class="cmd-row">
+                <span class="cmd-os">manual</span>
+                <code>velocodex --version</code>
+                <button class="cmd-copy" data-copy-text="velocodex --version" type="button">Copy</button>
+              </div>
+            </div>
+            <div class="hero-cta" style="justify-content:center">
+              <button class="btn primary install-toggle" id="install-btn" type="button" aria-expanded="false" aria-controls="install-pop">
+                Install
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+              </button>
+              <div class="dl-wrap">
+                <button class="btn dl-toggle" id="download-btn" type="button" aria-expanded="false" aria-controls="download-menu">
+                  Download
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="dl-menu" id="download-menu" hidden>
+                  <a href="https://github.com/ZFOURTYONE2716/velocodex/releases/download/v0.1.0/velocodex-windows-x64.exe">Windows x64</a>
+                  <a href="https://github.com/ZFOURTYONE2716/velocodex/releases/download/v0.1.0/velocodex-linux-x64">Linux x64</a>
+                  <a href="https://github.com/ZFOURTYONE2716/velocodex/releases/download/v0.1.0/velocodex-linux-arm64">Linux ARM64</a>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="code-card install-card">
-            <div class="code-head">
-              <span class="code-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="code-name">install velocodex</span>
-              <button class="code-copy" data-copy type="button">Copy</button>
-            </div>
-            <div class="code-body">
-<pre data-lang="sh">curl -fsSL https://raw.githubusercontent.com/ZFOURTYONE2716/velocodex/main/install.sh | sh</pre>
-            </div>
-          </div>          <p class="fine">Release builds: Windows x64, Linux x64, Linux ARM64.</p>
+          <p class="fine">Release builds: Windows x64, Linux x64, Linux ARM64.</p>
         </div>
       </div>
     </section>
