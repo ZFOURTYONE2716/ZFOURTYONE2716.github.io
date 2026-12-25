@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="Velocodex - Velocity Coding Experience">
+  <defs>
+    <linearGradient id="vx-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f5dff"/>
+      <stop offset="0.55" stop-color="#6d79ff"/>
+      <stop offset="1" stop-color="#37d5ff"/>
+    </linearGradient>
+    <linearGradient id="vx-mark-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1024"/>
+      <stop offset="1" stop-color="#171b3a"/>
+    </linearGradient>
+    <filter id="vx-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- mark -->
+  <rect x="20" y="20" width="120" height="120" rx="28" fill="url(#vx-mark-bg)"/>
+  <rect x="20" y="20" width="120" height="120" rx="28" fill="none" stroke="#2a3266" stroke-width="2"/>
+
+  <!-- speed streaks -->
+  <path d="M36 48h26" stroke="url(#vx-grad)" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <path d="M30 66h34" stroke="url(#vx-grad)" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M36 84h26" stroke="url(#vx-grad)" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- V chevron -->
+  <path d="M58 44l18 0 16 46 16-46 18 0-24 70c-2 5-5 7-10 7s-8-2-10-7L58 44Z"
+        fill="url(#vx-grad)" filter="url(#vx-glow)"/>
+  <path d="M76 44l16 46 16-46" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
+
+  <!-- wordmark -->
+  <text x="170" y="88" fill="#eef1ff" font-family="Inter, Segoe UI, Arial, Helvetica, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">Velocodex</text>
+  <text x="174" y="122" fill="#8e98c9" font-family="Inter, Segoe UI, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="600" letter-spacing="3.2">VELOCITY CODING EXPERIENCE</text>
+</svg>
