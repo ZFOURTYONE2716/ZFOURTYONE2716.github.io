@@ -33,6 +33,6 @@
   <path d="M76 44l16 46 16-46" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.78"/>
 
   <!-- wordmark -->
-  <text x="170" y="88" fill="#eef1ff" font-family="Inter, Segoe UI, Arial, Helvetica, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">Velocodex</text>
-  <text x="174" y="122" fill="#8e98c9" font-family="Inter, Segoe UI, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="600" letter-spacing="3.2">VELOCITY CODING EXPERIENCE</text>
+  <text x="170" y="88" fill="#111530" font-family="Inter, Segoe UI, Arial, Helvetica, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">Velocodex</text>
+  <text x="174" y="122" fill="#4e5a94" font-family="Inter, Segoe UI, Arial, Helvetica, sans-serif" font-size="14.5" font-weight="600" letter-spacing="3.2">VELOCITY CODING EXPERIENCE</text>
 </svg>
