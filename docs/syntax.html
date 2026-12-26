@@ -170,7 +170,7 @@ discard compute()
 return result
 break
 continue</pre>
-        <p>Top-level statements outside any function form the entry script; there is no required <code>main</code> function. Destructuring assignments such as <code>let (a, b) = pair</code> are supported.</p>
+        <p>Top-level statements outside any function form the entry script; there is no required <code>main</code> function. Top-level named <code>let</code>/<code>var</code> declarations are module globals, readable and assignable from functions. Destructuring assignments such as <code>let (a, b) = pair</code> are supported.</p>
 
         <h2 id="expressions">Expressions</h2>
         <p>Operators from loosest to tightest:</p>

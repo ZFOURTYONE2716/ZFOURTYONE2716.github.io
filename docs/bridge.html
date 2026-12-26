@@ -21,7 +21,7 @@
           <a href="tutorial.html">Docs</a>
           <a href="../packages.html">Packages</a>
           <a href="../index.html#download">Download</a>
-          <a href="https://github.com/ZFOURTYONE2716/velocodex" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/velocodex-dev/velocodex" target="_blank" rel="noopener">GitHub</a>
         </nav>
         <div class="header-actions">
           <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle theme">
@@ -89,7 +89,7 @@
 
         <div class="callout">
           <span class="callout-icon">i</span>
-          <div><strong>Target support:</strong> native library calls work on Windows x64 and Linux x64. On Linux ARM64, bridge scaffolding and manifest checks are available, while runtime native-library calls are not yet supported.</div>
+          <div><strong>Target support:</strong> native library calls work on Windows x64, Linux x64, and Linux ARM64 (dynamic ELF via the aarch64 loader; pass <code>--interp</code> when cross-compiling). Generated wrappers cache <code>@dlopen</code>/<code>@dlsym</code> results per symbol.</div>
         </div>
 
         <h2 id="quickstart">Quick start</h2>
